@@ -1,0 +1,99 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1a1a2e; /* Fundo escuro espacial */
+    color: white;
+    overflow: hidden; /* Garante que os asteroides não criem barras de rolagem */
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    user-select: none; /* Desabilita seleção de texto */
+}
+
+.game-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 10;
+}
+
+.game-screen.active {
+    display: flex;
+}
+
+/* Estilo da Tela de Start e Fim */
+#start-screen h1, #end-screen h2 {
+    color: #4CAF50; /* Verde */
+}
+
+#start-button, #restart-button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #4CAF50;
+    color: white;
+    transition: background-color 0.3s;
+    margin-top: 20px;
+}
+
+#start-button:hover, #restart-button:hover {
+    background-color: #45a049;
+}
+
+/* Barra de Informações do Jogo */
+#info-bar {
+    position: absolute;
+    top: 10px;
+    width: 98%;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    font-size: 1.5em;
+    z-index: 5;
+}
+
+/* Área onde os asteroides surgem */
+#asteroids-area {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* Estilo dos Asteroides */
+.asteroid {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #b3b3b3; /* Cor Cinza */
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    cursor: crosshair;
+    transition: transform 0.1s; /* Para um pequeno efeito visual ao sumir */
+    z-index: 1;
+}
+
+.asteroid:hover {
+    background-color: #ff4500; /* Cor Laranja/Vermelha ao passar o mouse */
+    box-shadow: 0 0 15px #ff4500;
+}
+
+/* Animação de Desaparecimento (opcional, mas legal) */
+.destroyed {
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.2s, opacity 0.2s;
+}
